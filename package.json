@@ -1,0 +1,20 @@
+{
+  "name": "civiclens",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CivicLens MVP monorepo with Reality ID Layer (RIL)",
+  "workspaces": [
+    "apps/api",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm --workspace @civiclens/types run build && npm --workspace @civiclens/ril-core run build && npm --workspace apps/api run dev",
+    "build": "npm --workspace @civiclens/types run build && npm --workspace @civiclens/ril-core run build && npm --workspace apps/api run build",
+    "lint": "npm run -ws lint",
+    "mobile:pub:get": "cd apps/mobile && flutter pub get",
+    "mobile:run": "cd apps/mobile && flutter run"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
